@@ -1,8 +1,6 @@
 # apphub
 
-*\<update with your project name and a short description\>*
-
-Project that does ... implemented in ... runs on Qualcomm® *\<processor\>*
+This repository named apphub, hosts a variety of applications for the Windows on Snapdragon platform. Using the powerful coding and build capabilities of the AI Agent QAI Appbuilder(https://github.com/qualcomm/qai-appbuilder), we have generated several native Windows Arm64 demo apps. ISVs can use these apps as a reference to port more applications to native Windows Arm64.
 
 ## Branches
 
