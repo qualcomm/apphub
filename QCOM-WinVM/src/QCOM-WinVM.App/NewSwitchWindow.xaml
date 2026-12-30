@@ -1,0 +1,39 @@
+<!--
+  Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
+  SPDX-License-Identifier: BSD-3-Clause
+-->
+<Window x:Class="QCOM_WinVM.App.NewSwitchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:QCOM_WinVM.App"
+        Title="{l:L sw.new.title}" Width="520" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13">
+  <StackPanel Margin="20,16">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="110"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition/><RowDefinition/><RowDefinition/>
+      </Grid.RowDefinitions>
+      <TextBlock Style="{StaticResource FormLabel}" Text="{l:L set.name}"/>
+      <TextBox Grid.Column="1" x:Name="TxtName"/>
+      <TextBlock Grid.Row="1" Style="{StaticResource FormLabel}" Text="{l:L snap.col.type}"/>
+      <ComboBox Grid.Row="1" Grid.Column="1" x:Name="CmbType" Margin="0,4" SelectedValuePath="Tag" SelectionChanged="Type_Changed">
+        <ComboBoxItem Tag="Internal" Content="{l:L sw.type.Internal}"/>
+        <ComboBoxItem Tag="External" Content="{l:L sw.type.External}"/>
+        <ComboBoxItem Tag="Private" Content="{l:L sw.type.Private}"/>
+      </ComboBox>
+      <TextBlock Grid.Row="2" x:Name="LblAdapter" Style="{StaticResource FormLabel}" Text="{l:L sw.col.adapter}"/>
+      <ComboBox Grid.Row="2" Grid.Column="1" x:Name="CmbAdapter" Margin="0,4"/>
+    </Grid>
+    <CheckBox x:Name="ChkMgmt" Content="{l:L sw.new.mgmt}" IsChecked="True" Margin="110,4,0,0"/>
+    <TextBlock x:Name="Hint" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+      <Button Content="{l:L nvm.create}" IsDefault="True" Click="Ok_Click" Style="{DynamicResource DialogButton}"/>
+      <Button Content="{l:L common.cancel}" IsCancel="True" Style="{DynamicResource DialogButton}"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

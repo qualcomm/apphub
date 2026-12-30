@@ -1,0 +1,12 @@
+# Build output
+bin/
+obj/
+dist/
+.vs/
+*.user
+*.suo
+.edit_trash/
+
+# Local signing material
+*.pfx
+*.snk
