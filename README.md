@@ -6,25 +6,16 @@ This repository named apphub, hosts a variety of applications for the Windows on
 
 **main**: Primary development branch. Contributors should develop submissions based on this branch, and submit pull requests to this branch.
 
-## Requirements
+## Projects
 
-List requirements to run the project, how to install them, instructions to use docker container, etc...
+| Project | Description | Download |
+|---|---|---|
+| [QCOM-SmartDesk](QCOM-SmartDesk/) | Documents, spreadsheets, presentations and PDF in one native app (Arm64, Arm64EC, x64) | [1.0.0 release](https://github.com/qualcomm/apphub/releases/tag/QCOM-SmartDesk-v1.0.0) |
+| [QCOM-WinVM](QCOM-WinVM/) | Desktop virtual machine manager built on Hyper-V (Arm64, x64) | [installers](QCOM-WinVM/dist/) |
 
-## Installation Instructions
-
-How to install the software itself.
-
-## Usage
-
-Describe how to use the project.
-
-## Development
-
-How to develop new features/fixes for the software. Maybe different than "usage". Also provide details on how to contribute via a [CONTRIBUTING.md file](CONTRIBUTING.md).
+Each project folder has its own README with requirements, build steps and usage. Installers are published on the [Releases](../../releases) page, tagged `<project>-v<version>`. To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Getting in Contact
-
-How to contact maintainers. E.g. GitHub Issues, GitHub Discussions could be indicated for many cases. However a mail list or list of Maintainer e-mails could be shared for other types of discussions. E.g.
 
 * [Report an Issue on GitHub](../../issues)
 * [Open a Discussion on GitHub](../../discussions)
