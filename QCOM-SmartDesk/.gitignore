@@ -1,0 +1,9 @@
+build/
+tests/samples/
+tests/compat*/
+tests/pdfedit/
+*.obj
+*.pdb
+tests/run_*/
+tests/m_*/
+tests/feature_out/
