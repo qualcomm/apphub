@@ -69,7 +69,7 @@ QCOM-IME/
   out/                      build outputs: x86, x64, arm64, arm64x
   dist/                     build output: installers (published under Releases) and SHA256SUMS.txt
   test/                     TSF integration test, engine test and UI test
-  docs/                     user guide (zh / en) and implementation notes (Word, zh / en)
+  docs/                     user guide (zh / en)
 ```
 
 ## Build
@@ -107,7 +107,7 @@ An input method DLL is injected into the host process, so the DLL architecture m
 | x64 process (x64 Windows) | `x64\QCOM-IME.dll` |
 | Arm64 / Arm64EC process (Arm64 Windows) | `arm64x\QCOM-IME.dll` (ARM64X: contains both Arm64 and Arm64EC code) |
 
-On Arm64 Windows an emulated x64 process can also load and activate the `arm64x` build (verified with a test process). See the implementation notes for details.
+On Arm64 Windows an emulated x64 process can also load and activate the `arm64x` build (verified with a test process).
 
 ## Dictionaries and licenses
 

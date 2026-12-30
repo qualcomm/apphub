@@ -69,7 +69,7 @@ QCOM-IME/
   out/                      编译产物：x86、x64、arm64、arm64x
   dist/                     构建输出：安装包（通过 Releases 发布）和 SHA256SUMS.txt
   test/                     TSF 集成测试、引擎测试和界面测试
-  docs/                     用户指南、实现说明（中英文 Word）
+  docs/                     用户指南（中英文）
 ```
 
 ## 构建
@@ -107,7 +107,7 @@ cd test
 | x64 进程（x64 Windows） | `x64\QCOM-IME.dll` |
 | Arm64 / Arm64EC 进程（Arm64 Windows） | `arm64x\QCOM-IME.dll`（ARM64X，同时含 Arm64 和 Arm64EC 代码） |
 
-在 Arm64 Windows 上，模拟的 x64 进程也能加载并激活 `arm64x` 版本（测试进程已验证）。更多细节见实现说明文档。
+在 Arm64 Windows 上，模拟的 x64 进程也能加载并激活 `arm64x` 版本（测试进程已验证）。
 
 ## 词库与许可
 
