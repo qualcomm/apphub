@@ -67,7 +67,7 @@ QCOM-IME/
   build.ps1                 分别编译 x86 / x64 / Arm64 三个 DLL
   install.ps1               开发期手动注册脚本（需要管理员）
   out/                      编译产物：x86、x64、arm64、arm64x
-  dist/                     构建输出：安装包（通过 Releases 发布）和 SHA256SUMS.txt
+  dist/                     构建输出：安装包（通过 Releases 发布）
   test/                     TSF 集成测试、引擎测试和界面测试
   docs/                     用户指南（中英文）
 ```

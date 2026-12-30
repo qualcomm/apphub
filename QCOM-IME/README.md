@@ -67,7 +67,7 @@ QCOM-IME/
   build.ps1                 builds the x86 / x64 / Arm64 DLLs separately
   install.ps1               developer-time manual registration script (needs administrator)
   out/                      build outputs: x86, x64, arm64, arm64x
-  dist/                     build output: installers (published under Releases) and SHA256SUMS.txt
+  dist/                     build output: installers (published under Releases)
   test/                     TSF integration test, engine test and UI test
   docs/                     user guide (zh / en)
 ```
