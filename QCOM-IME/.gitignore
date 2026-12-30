@@ -1,0 +1,25 @@
+﻿# Build outputs (regenerate with build.ps1 / installer\package.ps1)
+/out/
+/dist/
+/installer/stage/
+/installer/payload.cab
+/installer/payload.ddf
+/installer/setup.inf
+/installer/setup.rpt
+/installer/*.obj
+/installer/*.res
+# Test binaries / scratch
+/test/x64/
+/test/x86/
+/test/arm64/
+/test/dbg/
+/test/engine/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+# Editor / OS
+~$*
+Thumbs.db
+*.old
