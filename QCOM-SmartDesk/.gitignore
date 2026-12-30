@@ -1,4 +1,5 @@
 build/
+dist/
 tests/samples/
 tests/compat*/
 tests/pdfedit/

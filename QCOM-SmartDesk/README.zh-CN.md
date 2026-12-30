@@ -22,7 +22,7 @@
 
 ## 下载
 
-到 [dist](https://github.com/qualcomm/apphub/tree/main/QCOM-SmartDesk/dist) 下载安装包。需要 Windows 10（1809）或更高版本。
+到 [QCOM-SmartDesk 1.0.0 Release](https://github.com/qualcomm/apphub/releases/tag/QCOM-SmartDesk-v1.0.0) 下载安装包。需要 Windows 10（1809）或更高版本。
 
 | 安装包 | 适用电脑 |
 |---|---|

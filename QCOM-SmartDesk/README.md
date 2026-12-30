@@ -22,7 +22,7 @@ The UI is available in English and Chinese, with light and dark themes, document
 
 ## Download
 
-Get the installer from [dist](https://github.com/qualcomm/apphub/tree/main/QCOM-SmartDesk/dist). Requires Windows 10 (1809) or later.
+Get the installer from the [QCOM-SmartDesk 1.0.0 release](https://github.com/qualcomm/apphub/releases/tag/QCOM-SmartDesk-v1.0.0). Requires Windows 10 (1809) or later.
 
 | Installer | For |
 |---|---|
