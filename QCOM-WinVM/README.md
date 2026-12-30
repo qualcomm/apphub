@@ -25,7 +25,7 @@ Preferences live in `%LOCALAPPDATA%\QCOM-WinVM\settings.json` (language, refresh
 
 ## Installers
 
-The installers are in [dist/](dist/).
+Download the installers from the [QCOM-WinVM 1.0.0 release](https://github.com/qualcomm/apphub/releases/tag/QCOM-WinVM-v1.0.0).
 
 | File | For which PC |
 |---|---|
