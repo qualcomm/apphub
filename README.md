@@ -11,7 +11,7 @@ This repository named apphub, hosts a variety of applications for the Windows on
 | Project | Description | Download |
 |---|---|---|
 | [QCOM-SmartDesk](QCOM-SmartDesk/) | Documents, spreadsheets, presentations and PDF in one native app (Arm64, Arm64EC, x64) | [1.0.0 release](https://github.com/qualcomm/apphub/releases/tag/QCOM-SmartDesk-v1.0.0) |
-| [QCOM-WinVM](QCOM-WinVM/) | Desktop virtual machine manager built on Hyper-V (Arm64, x64) | [installers](QCOM-WinVM/dist/) |
+| [QCOM-WinVM](QCOM-WinVM/) | Desktop virtual machine manager built on Hyper-V (Arm64, x64) | [1.0.0 release](https://github.com/qualcomm/apphub/releases/tag/QCOM-WinVM-v1.0.0) |
 
 Each project folder has its own README with requirements, build steps and usage. Installers are published on the [Releases](../../releases) page, tagged `<project>-v<version>`. To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
