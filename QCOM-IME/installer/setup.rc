@@ -1,0 +1,7 @@
+// Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include <windows.h>
+1 ICON "qcom-ime.ico"
+1 RT_MANIFEST "setup.manifest"
+PAYLOAD RCDATA "payload.cab"
