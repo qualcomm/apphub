@@ -27,14 +27,14 @@ Verified:
 - The four DLLs have the correct architecture and exports, and the system can create and activate them as the current input method in native Arm64, emulated x64 and x86 test processes.
 - Dictionary lookups for Pinyin, Wubi 86 and Wubi 98 match the dictionary data item by item on all three architectures (1,405 sampled items).
 
-**Not yet systematically verified**: typing across everyday applications, how the taskbar button looks, and the complete silent install and uninstall flow; adding to the input-method list was checked only by testing the add and remove calls on an Arm64 machine. `test\ui_test.cpp` drives composition, the candidate window, suggestions, mouse selection and mode switching against its own TSF text store; the manual list is under "Verification checklist" in [docs/USER_GUIDE.en.md](docs/USER_GUIDE.en.md).
+**Not yet systematically verified**: typing across everyday applications, how the taskbar button looks, and the complete silent install and uninstall flow; adding to the input-method list was checked only by testing the add and remove calls on an Arm64 machine. `test\ui_test.cpp` drives composition, the candidate window, suggestions, mouse selection and mode switching against its own TSF text store.
 
 Not implemented: cloud suggestions, abbreviated pinyin, learning from user frequency, a settings window, the Wubi `z` wildcard and character-decomposition hints.
 
 ## Quick start
 
 1. Download `QCOM-IME_Setup.exe` from [Releases](https://github.qualcomm.com/changgen/QCOM-IME/releases/latest) and run it, click Yes at the administrator prompt, select the schemes you want (Pinyin, Wubi 86 / 98), and click Install.
-2. Switch to **QCOM输入法** with `Win+Space` (setup has already added it; if it is missing, see "Add it to the input-method list" in the user guide).
+2. Switch to **QCOM输入法** with `Win+Space` (setup has already added it; if it is missing, see "Install" in the user guide).
 3. If you reinstalled over an existing installation, **sign out and back in first**, or programs that are already open keep using the files they had loaded.
 4. Open Notepad and type: with Pinyin, `nihao` then Space gives 你好; with Wubi, `wqvb` gives 你好.
 
