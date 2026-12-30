@@ -25,7 +25,7 @@
 
 ## 安装包
 
-安装包在 [dist/](dist/) 目录。
+安装包请从 [QCOM-WinVM 1.0.0 发布页](https://github.com/qualcomm/apphub/releases/tag/QCOM-WinVM-v1.0.0)下载。
 
 | 文件 | 适用电脑 |
 |---|---|
