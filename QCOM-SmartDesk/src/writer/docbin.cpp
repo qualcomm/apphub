@@ -305,7 +305,7 @@ void DocReader::LoadFkps() {
       size_t off = (size_t)pn * 512;
       if (off + 512 > wd_.size()) continue;
       const uint8_t* pg = &wd_[off];
-      int cnt = pg[511];
+      int cnt = wd_.at(off + 511);
       for (int k = 0; k < cnt; k++) {
         if ((size_t)(k + 1) * 4 + 4 > 511) break;
         FkpRun r;
@@ -436,8 +436,8 @@ bool DocReader::Read(const bytes& data, Doc& doc, std::wstring* err) {
   if (!cfb.Read(L"WordDocument", wd_) || wd_.size() < 154 + 34 * 8)
     return Fail(err, L"The file does not contain a Word document stream.", L"文件中没有 Word 文档数据流。");
   if (R16(&wd_[0]) != 0xA5EC) return Fail(err, L"The Word document stream is damaged.", L"Word 文档数据流已损坏。");
-  int nFib = R16(&wd_[2]);
-  uint16_t flags = R16(&wd_[0x0A]);
+  int nFib = R16(wd_.data() + 2);
+  uint16_t flags = R16(wd_.data() + 0x0A);
   if (nFib < 0xC1)
     return Fail(err, L"This document uses the Word 6.0/95 format, which is not supported. Open it in a word processor and save it as .docx or .doc (97-2003).",
                 L"此文档是 Word 6.0/95 格式，不受支持。请在文字处理软件中另存为 .docx 或 .doc（97-2003）。");
@@ -445,7 +445,7 @@ bool DocReader::Read(const bytes& data, Doc& doc, std::wstring* err) {
   std::wstring tname = (flags & 0x0200) ? L"1Table" : L"0Table";
   if (!cfb.Read(tname, tbl_)) return Fail(err, L"The document table stream is missing.", L"缺少文档表数据流。");
   cfb.Read(L"Data", data_);
-  int csw = R16(&wd_[32]);
+  int csw = R16(wd_.data() + 32);
   size_t lwPos = 34 + csw * 2;
   if (lwPos + 2 > wd_.size()) return Fail(err, L"The Word document stream is damaged.", L"Word 文档数据流已损坏。");
   int cslw = R16(&wd_[lwPos]);

@@ -180,7 +180,7 @@ static std::wstring GroupThousands(const std::wstring& intPart) {
   std::wstring r;
   int n = 0;
   for (size_t i = intPart.size(); i-- > 0;) {
-    r.insert(r.begin(), intPart[i]);
+    r.insert(r.begin(), intPart.at(i));
     if (++n % 3 == 0 && i > 0 && iswdigit(intPart[i - 1])) r.insert(r.begin(), L',');
   }
   return r;
@@ -274,7 +274,7 @@ std::wstring FormatValue(const Value& v, const std::wstring& fmt0, bool* negRed)
     sec.push_back(cur);
   }
   double x = v.n;
-  std::wstring code = sec[0];
+  std::wstring code = sec.front();
   bool useNegSection = x < 0 && sec.size() >= 2;
   if (useNegSection) { code = sec[1]; x = -x; }
   else if (x == 0 && sec.size() >= 3) code = sec[2];
@@ -1095,7 +1095,7 @@ struct Evaluator {
       Value crit = Arg(a, 1);
       const Opnd& rng = a[0];
       const Opnd* sumR = (f != L"COUNTIF" && a.size() > 2 && a[2].range) ? &a[2] : &rng;
-      double s = 0; int n = 0;
+      double s{}; int n{};
       int r2 = std::min(rng.r2, rng.r1 + 200000);
       if (rng.r2 == kMaxRows - 1) { int mr, mc; wb.sheets[rng.sh].UsedRange(mr, mc); r2 = std::min(r2, mr); }
       for (int r = rng.r1; r <= r2; r++)
@@ -1121,7 +1121,7 @@ struct Evaluator {
       std::vector<Value> crits;
       for (size_t k = start + 1; k < a.size(); k += 2) crits.push_back(Deref(a[k]));
       double s = 0, mx = -HUGE_VAL, mn = HUGE_VAL;
-      int n = 0, nums = 0;
+      int n{}, nums{};
       for (int dr = 0; dr < rows; dr++)
         for (int dc = 0; dc < cols; dc++) {
           bool ok = true;
@@ -1183,7 +1183,7 @@ struct Evaluator {
       x = 1; y = 1;
       if (a.size() > 1 && !NumArg(a, 1, x, err)) return err;
       if (a.size() > 2 && !NumArg(a, 2, y, err)) return err;
-      const Opnd& t = a[0];
+      const Opnd& t = a.front();
       if (t.r1 == t.r2 && a.size() == 2) { y = x; x = 1; }
       int r = (int)x - 1, c = (int)y - 1;
       if (r < 0 || c < 0 || r > t.r2 - t.r1 || c > t.c2 - t.c1) return Value::Error(L"#REF!");
@@ -1399,7 +1399,7 @@ struct Evaluator {
       if (!pos || !neg) return Value::Error(L"#NUM!");
       double r = g;
       for (int it = 0; it < 100; it++) {
-        double npv = 0, d = 0;
+        double npv{}, d{};
         for (size_t i = 0; i < v.size(); i++) { double q = pow(1 + r, (double)i); npv += v[i] / q; d -= i * v[i] / (q * (1 + r)); }
         if (d == 0) break;
         double nr = r - npv / d;
@@ -1588,7 +1588,7 @@ struct Evaluator {
     }
     if (f == L"SORT" || f == L"SORTBY") {
       if (a.empty()) return E(L"#VALUE!");
-      ArrP A = ToArr(a[0]);
+      ArrP A = ToArr(a.front());
       bool byCol = false;
       std::vector<std::pair<ArrP, int>> keys;  // key vectors (as n x 1 or 1 x n arrays) + order
       if (f == L"SORT") {
@@ -2358,7 +2358,7 @@ bool ParseDateText(const std::wstring& s0, double& serial) {
     date = DateSerial(y, m, d);
     hasDate = true;
   } else if (nums.size() == 2 && s.find_first_of(L"/-") != std::wstring::npos) {
-    int m = nums[0], d = nums[1];
+    int m = nums.front(), d = nums.at(1);
     if (m > 12 || d > 31 || m < 1 || d < 1) return false;
     date = DateSerial(st.wYear, m, d);
     hasDate = true;
@@ -2431,7 +2431,7 @@ static std::wstring RewriteRefs(const std::wstring& f, const std::function<std::
         if (f[k] == L'$') { ar = true; k++; }
         size_t rs = k;
         while (k < f.size() && iswdigit(f[k])) k++;
-        bool endOk = k >= f.size() || !(iswalnum(f[k]) || f[k] == L'(' || f[k] == L'_' || f[k] == L'!');
+        bool endOk = k >= f.size() || !(iswalnum(f.at(k)) || f[k] == L'(' || f[k] == L'_' || f[k] == L'!');
         if (k > rs && endOk) {
           int r, c;
           if (ParseCellRef(f.substr(cs, cl) + f.substr(rs, k - rs), r, c)) {

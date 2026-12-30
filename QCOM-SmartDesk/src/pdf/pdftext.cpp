@@ -491,10 +491,8 @@ struct Extractor {
       if (f->type3) { ya = 0.8; yd = -0.2; }
       if (f->vertical) { gx0 = -0.5; gx1 = 0.5; ya = 0; yd = -1; }
       double X[4], Y[4];
-      trm.Apply(gx0, yd, X[0], Y[0]);
-      trm.Apply(gx1, yd, X[1], Y[1]);
-      trm.Apply(gx0, ya, X[2], Y[2]);
-      trm.Apply(gx1, ya, X[3], Y[3]);
+      const double cornerX[4] = {gx0, gx1, gx0, gx1}, cornerY[4] = {yd, yd, ya, ya};
+      for (int k = 0; k < 4; k++) trm.Apply(cornerX[k], cornerY[k], X[k], Y[k]);
       TextGlyph g;
       g.u = u;
       g.x0 = (float)std::min({X[0], X[1], X[2], X[3]});

@@ -804,7 +804,7 @@ CellLook TableCellLook(const Deck& d, const Table& t, int r, int c) {
   CellLook lk;
   lk.fill = -1;
   for (int& b : lk.border) b = -1;
-  lk.text = (int)d.scheme[0];
+  lk.text = (int)d.scheme.front();
   lk.bold = false;
   int style = -1;
   const auto& st = TableStyles();

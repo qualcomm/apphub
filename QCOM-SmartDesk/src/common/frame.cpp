@@ -127,8 +127,9 @@ void StripLayout(HWND h, TabStrip* ts) {
       ti.hwnd = h;
       ti.uId = i + 1;
       if (i >= n) { SendMessageW(ts->tip, TTM_DELTOOLW, 0, (LPARAM)&ti); continue; }
-      ti.rect = ts->rects[i];
-      if (i >= ts->tools) {
+      const bool isNew = i >= ts->tools;
+      ti.rect = ts->rects.at(i);
+      if (isNew) {
         ti.uFlags = TTF_SUBCLASS;
         ti.lpszText = LPSTR_TEXTCALLBACKW;
         SendMessageW(ts->tip, TTM_ADDTOOLW, 0, (LPARAM)&ti);
@@ -563,7 +564,7 @@ bool Frame::Dirty() const {
 std::wstring Frame::TabTitle() const {
   int n = GetWindowTextLengthW(top_);
   std::wstring t(n + 1, 0);
-  GetWindowTextW(top_, &t[0], n + 1);
+  GetWindowTextW(top_, t.data(), n + 1);
   t.resize(n);
   if (!t.empty() && t[0] == L'*') t.erase(0, t.size() > 1 && t[1] == L' ' ? 2 : 1);
   size_t k = t.rfind(L" - QCOM-SmartDesk");

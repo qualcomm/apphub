@@ -288,7 +288,7 @@ void ReadTable(const XmlNode& gf, std::vector<Shape>& out, Ctx& c, const GroupXf
   std::vector<const XmlNode*> v;
   gf.descendants("tbl", v);
   if (v.empty()) return;
-  const XmlNode* tbl = v[0];
+  const XmlNode* tbl = v.front();
   Shape sh;
   sh.kind = Kind::Table;
   if (auto cn = CNvPr(gf)) { sh.id = cn->attrInt("id"); sh.name = U16(cn->attr("name")); }

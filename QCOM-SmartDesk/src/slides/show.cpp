@@ -8,6 +8,7 @@
 #include "../common/gfx.h"
 #include <windowsx.h>
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <map>
 #include <memory>
@@ -186,7 +187,7 @@ struct Show {
       for (int y = 0; y < lh; y++)
         for (int x = 0; x < lw; x++) {
           uint32_t pb = black.bits[(y + t) * W + x + l], pw = white.bits[(y + t) * W + x + l];
-          int a[3], c[3];
+          std::array<int, 3> a{}, c{};
           for (int k = 0; k < 3; k++) {
             int vb = (pb >> (8 * k)) & 255, vw = (pw >> (8 * k)) & 255;
             a[k] = 255 - std::max(0, vw - vb);
@@ -198,9 +199,8 @@ struct Show {
         }
       L->empty = false;
     }
-    Layer* raw = L.get();
     layers[idx] = std::move(L);
-    return raw;
+    return layers[idx].get();
   }
 
   static void Blend(HDC dst, int x, int y, int w, int h, const Layer& L, int sx, int sy, int sw, int sh, int alpha) {

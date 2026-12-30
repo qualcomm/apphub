@@ -522,7 +522,7 @@ struct RtfIn {
     };
     bool starNext = false;
     while (pos < src.size()) {
-      char c = src[pos];
+      char c = src.at(pos);
       if (c == '{') {
         flushBytes();
         stack.push_back(st);
@@ -544,7 +544,7 @@ struct RtfIn {
       if (c == '\\') {
         pos++;
         if (pos >= src.size()) break;
-        char d = src[pos];
+        char d = src.at(pos);
         if (isalpha((unsigned char)d)) {
           size_t s = pos;
           while (pos < src.size() && isalpha((unsigned char)src[pos])) pos++;

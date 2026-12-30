@@ -882,7 +882,7 @@ struct Writer {
       for (auto& r : b.rows) {
         body += "<w:tr>";
         for (size_t i = 0; i < cols; i++) {
-          body += FmtA("<w:tc><w:tcPr><w:tcW w:w=\"%d\" w:type=\"dxa\"/>", widths[i]);
+          body += FmtA("<w:tc><w:tcPr><w:tcW w:w=\"%d\" w:type=\"dxa\"/>", widths.at(i));
           if (i < r.cells.size() && r.cells[i].shade != (COLORREF)-1)
             body += "<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"" + Hex(r.cells[i].shade) + "\"/>";
           body += "</w:tcPr>";

@@ -191,8 +191,8 @@ void DrawChart(HDC hdc, Workbook& wb, int sheet, const Chart& ch, const RECT& rc
   // ---- pie
   if (pie) {
     if (data.empty()) return;
-    const SeriesData& d = data[0];
-    double total = 0;
+    const SeriesData& d = data.front();
+    double total{};
     for (double v : d.v) if (!std::isnan(v) && v > 0) total += v;
     float dia = std::min(area.Width, area.Height) * 0.9f;
     RectF pr(area.X + (area.Width - dia) / 2, area.Y + (area.Height - dia) / 2, dia, dia);

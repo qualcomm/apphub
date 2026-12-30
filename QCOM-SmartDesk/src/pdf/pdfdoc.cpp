@@ -122,7 +122,7 @@ bool At(const std::string& s, size_t p, const char* k) {
 P ParseObj(const std::string& s, size_t& p, int depth) {
   SkipWs(s, p);
   if (p >= s.size() || depth > 200) return nullptr;
-  unsigned char c = s[p];
+  unsigned char c = s.at(p);
   if (c == '/') {
     p++;
     std::string n;
@@ -320,7 +320,7 @@ void ParseContentEx(const std::string& s, const std::function<void(const std::st
     SkipWs(s, p);
     if (p >= s.size()) break;
     if (args.empty()) start = p;
-    unsigned char c = s[p];
+    unsigned char c = s.at(p);
     if (c == '/' || c == '(' || c == '<' || c == '[' || IsDigit(c) || c == '+' || c == '-' || c == '.') {
       size_t before = p;
       P o = ParseObj(s, p, 0);

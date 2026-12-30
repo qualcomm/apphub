@@ -49,7 +49,7 @@ foreach ($a in $archs) {
   $machine = switch ($a) { 'x64' { 'X64' } 'arm64' { 'ARM64' } 'arm64ec' { 'ARM64EC' } }
   $cl = "cl /nologo /c $ecFlag /std:c++20 /utf-8 /EHsc /W3 /permissive- /DUNICODE /D_UNICODE /DWIN32_LEAN_AND_MEAN /DNOMINMAX /D_CRT_SECURE_NO_WARNINGS $opt /Fo`"$obj\\`" /Fd`"$obj\vc.pdb`" $($sources -join ' ')"
   $rc = "rc /nologo /fo `"$obj\QCOM-SmartDesk.res`" `"$root\res\QCOM-SmartDesk.rc`""
-  $link = "link /nologo /MACHINE:$machine /SUBSYSTEM:WINDOWS /DEBUG /PDB:`"$out\QCOM-SmartDesk.pdb`" $ltcg /MANIFEST:EMBED /OUT:`"$out\QCOM-SmartDesk.exe`" `"$obj\*.obj`" `"$obj\QCOM-SmartDesk.res`" $libs"
+  $link = "link /nologo /MACHINE:$machine /SUBSYSTEM:WINDOWS /DEBUG /PDB:`"$out\QCOM-SmartDesk.pdb`" /PDBALTPATH:%%_PDB%% $ltcg /MANIFEST:EMBED /OUT:`"$out\QCOM-SmartDesk.exe`" `"$obj\*.obj`" `"$obj\QCOM-SmartDesk.res`" $libs"
   Write-Host "=== Building $a ===" -ForegroundColor Cyan
   $bat = "$obj\build.cmd"
   Set-Content -Encoding ASCII $bat "@echo off`r`ncall `"$vcvars`" $(VcvarsTarget $a) >nul || exit /b 1`r`ncd /d `"$root\res`"`r`n$cl || exit /b 2`r`n$rc || exit /b 3`r`n$link || exit /b 4`r`n"

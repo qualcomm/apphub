@@ -3481,7 +3481,7 @@ int RunEdit(PdfWnd* w, const std::vector<std::wstring>& ops) {
       w->Rebuild();
     } else if (name == L"move") {
       auto a = SplitN(arg, 2);
-      int from = pageOf(a[0]), to = a.size() > 1 ? pageOf(a[1]) : -1;
+      int from = pageOf(a.front()), to = a.size() > 1 ? pageOf(a[1]) : -1;
       if (from < 0 || to < 0) return fail(L"move:FROM:TO");
       w->MovePage(from, to);
     } else if (name == L"blank") {
@@ -3548,7 +3548,7 @@ int RunEdit(PdfWnd* w, const std::vector<std::wstring>& ops) {
       w->infoSet = true;
     } else if (name == L"a-highlight" || name == L"a-underline" || name == L"a-strikeout" || name == L"a-squiggly") {
       auto a = SplitN(arg, 3);  // page:text[:color]
-      int pg = pageOf(a[0]);
+      int pg = pageOf(a.front());
       if (pg < 0 || a.size() < 2) return fail(L"a-highlight:PAGE:TEXT[:RRGGBB]");
       pdf::PageText* t = w->Text(pg);
       auto hits = t ? pdf::FindText(*t, a[1]) : std::vector<std::pair<int, int>>();
@@ -3627,7 +3627,7 @@ int RunEdit(PdfWnd* w, const std::vector<std::wstring>& ops) {
       AddAnnot(*w->model, w->ep[pageOf(a[0])].pg, na);
     } else if (name == L"a-delete" || name == L"a-move" || name == L"a-contents" || name == L"a-color") {
       auto a = SplitN(arg, 4);  // page:index[:...]
-      int pg = a.size() >= 2 ? pageOf(a[0]) : -1;
+      int pg = a.size() >= 2 ? pageOf(a.front()) : -1;
       std::vector<AnnotInfo> list = pg >= 0 ? ListAnnots(*w->model, w->ep[pg].pg) : std::vector<AnnotInfo>();
       std::vector<AnnotInfo> cs;
       for (auto& x : list) if (!x.widget && !x.link) cs.push_back(x);
@@ -3654,7 +3654,7 @@ int RunEdit(PdfWnd* w, const std::vector<std::wstring>& ops) {
       w->fieldsValid = false;
     } else if (name == L"replace-text") {
       auto a = SplitN(arg, 3);  // page:old:new
-      int pg = pageOf(a[0]);
+      int pg = pageOf(a.front());
       if (pg < 0 || a.size() < 3 || a[1].empty()) return fail(L"replace-text:PAGE:OLD:NEW");
       pdf::PageText* t = w->Text(pg);
       auto hits = t ? pdf::FindText(*t, a[1], true) : std::vector<std::pair<int, int>>();
