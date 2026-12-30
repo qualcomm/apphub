@@ -1,0 +1,95 @@
+<!--
+  Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
+  SPDX-License-Identifier: BSD-3-Clause
+-->
+<Window x:Class="QCOM_WinVM.App.NewVmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:QCOM_WinVM.App"
+        Title="{l:L nvm.windowTitle}" Width="640" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13">
+  <StackPanel Margin="20,16">
+    <TextBlock Text="{l:L nvm.intro}"
+               TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8"/>
+
+    <TextBlock Text="{l:L nvm.basic}" Style="{StaticResource SectionHeader}"/>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="110"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+      </Grid.RowDefinitions>
+      <TextBlock Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,4" TextWrapping="Wrap">
+        <Run x:Name="IsoHint" Foreground="{DynamicResource MutedBrush}"/>
+        <Hyperlink Click="DownloadIso_Click"><Run Text="{l:L nvm.downloadIso}"/></Hyperlink>
+      </TextBlock>
+      <TextBlock Style="{StaticResource FormLabel}" Text="{l:L set.name}"/>
+      <TextBox Grid.Column="1" Grid.ColumnSpan="2" x:Name="TxtName"/>
+
+      <TextBlock Grid.Row="1" Style="{StaticResource FormLabel}" Text="{l:L nvm.location}"/>
+      <TextBox Grid.Row="1" Grid.Column="1" x:Name="TxtRoot"/>
+      <Button Grid.Row="1" Grid.Column="2" Content="{l:L common.browse}" Click="BrowseRoot_Click" Margin="6,4,0,4" Padding="8,2"/>
+
+      <TextBlock Grid.Row="2" Style="{StaticResource FormLabel}" Text="{l:L nvm.iso}"/>
+      <TextBox Grid.Row="2" Grid.Column="1" x:Name="TxtIso"/>
+      <Button Grid.Row="2" Grid.Column="2" Content="{l:L common.browse}" Click="BrowseIso_Click" Margin="6,4,0,4" Padding="8,2"/>
+    </Grid>
+
+    <TextBlock Text="{l:L nvm.hardware}" Style="{StaticResource SectionHeader}"/>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="110"/>
+        <ColumnDefinition Width="110"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition/><RowDefinition/><RowDefinition/>
+      </Grid.RowDefinitions>
+      <TextBlock Style="{StaticResource FormLabel}" Text="{l:L sum.cpu}"/>
+      <TextBox Grid.Column="1" x:Name="TxtCpu"/>
+      <TextBlock Grid.Column="2" x:Name="CpuHint" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="8,0"/>
+
+      <TextBlock Grid.Row="1" Style="{StaticResource FormLabel}" Text="{l:L set.mem}"/>
+      <TextBox Grid.Row="1" Grid.Column="1" x:Name="TxtMem"/>
+      <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" Margin="8,0">
+        <TextBlock x:Name="MemHint" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"/>
+        <CheckBox x:Name="ChkDyn" Content="{l:L nvm.dyn}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+      </StackPanel>
+
+      <TextBlock Grid.Row="2" Style="{StaticResource FormLabel}" Text="{l:L sum.net}"/>
+      <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" x:Name="CmbSwitch" Margin="0,4"/>
+    </Grid>
+
+    <TextBlock Text="{l:L sum.disk}" Style="{StaticResource SectionHeader}"/>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition/><RowDefinition/><RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <RadioButton x:Name="RbNewDisk" GroupName="disk" IsChecked="True" Content="{l:L nvm.newDisk}" VerticalAlignment="Center" Margin="0,0,8,0" Checked="DiskMode_Changed"/>
+      <TextBox Grid.Column="1" x:Name="TxtDiskGb" Width="90" HorizontalAlignment="Left"/>
+
+      <RadioButton Grid.Row="1" x:Name="RbExistingDisk" GroupName="disk" Content="{l:L nvm.existingDisk}" VerticalAlignment="Center" Margin="0,0,8,0" Checked="DiskMode_Changed"/>
+      <TextBox Grid.Row="1" Grid.Column="1" x:Name="TxtVhd" IsEnabled="False"/>
+      <Button Grid.Row="1" Grid.Column="2" x:Name="BtnVhd" Content="{l:L common.browse}" Click="BrowseVhd_Click" Margin="6,4,0,4" Padding="8,2" IsEnabled="False"/>
+      <TextBlock Grid.Row="2" Grid.ColumnSpan="3" x:Name="DiskHint" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Visibility="Collapsed"/>
+    </Grid>
+
+    <TextBlock Text="{l:L nvm.security}" Style="{StaticResource SectionHeader}"/>
+    <CheckBox x:Name="ChkTpm" IsChecked="True" Content="{l:L nvm.tpm}" Margin="0,2"/>
+    <CheckBox x:Name="ChkStart" IsChecked="True" Content="{l:L nvm.startAfter}" Margin="0,2"/>
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+      <Button Content="{l:L nvm.create}" IsDefault="True" Click="Ok_Click" Style="{DynamicResource DialogButton}"/>
+      <Button Content="{l:L common.cancel}" IsCancel="True" Style="{DynamicResource DialogButton}"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

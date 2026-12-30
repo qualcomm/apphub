@@ -1,0 +1,40 @@
+<!--
+  Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
+  SPDX-License-Identifier: BSD-3-Clause
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>QCOM_WinVM.App</RootNamespace>
+    <AssemblyName>QCOM-WinVM</AssemblyName>
+    <RuntimeIdentifier>win-arm64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>QCOM-WinVM</Product>
+    <Company>Qualcomm Innovation Center, Inc.</Company>
+    <Authors>Qualcomm Innovation Center, Inc.</Authors>
+    <Copyright>Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.</Copyright>
+    <Description>Desktop virtual machine manager for Windows on ARM64 and x64, built on Hyper-V.</Description>
+    <ApplicationIcon>Assets\QCOM-WinVM.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\QCOM-WinVM.png" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="QCOM-WinVM.LICENSE.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QCOM-WinVM.Core\QCOM-WinVM.Core.csproj" />
+  </ItemGroup>
+
+</Project>

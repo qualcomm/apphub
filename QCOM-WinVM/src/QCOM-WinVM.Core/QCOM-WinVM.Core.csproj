@@ -1,0 +1,17 @@
+<!--
+  Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
+  SPDX-License-Identifier: BSD-3-Clause
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>QCOM_WinVM.Core</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <!-- Keep symbols inside the DLL so the single-file publish produces only QCOM-WinVM.exe. -->
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,343 @@
+<!--
+  Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
+  SPDX-License-Identifier: BSD-3-Clause
+-->
+<Window x:Class="QCOM_WinVM.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:QCOM_WinVM.App"
+        Title="{l:L app.title}" Height="740" Width="1200" MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="{l:L menu.file}">
+        <MenuItem Header="{l:L menu.newVm}" Click="NewVm_Click" InputGestureText="Ctrl+N"/>
+        <MenuItem Header="{l:L menu.import}" Click="Import_Click"/>
+        <MenuItem Header="{l:L menu.switches}" Click="Switches_Click" InputGestureText="Ctrl+Shift+S"/>
+        <Separator/>
+        <MenuItem Header="{l:L menu.options}" Click="Options_Click" InputGestureText="Ctrl+,"/>
+        <Separator/>
+        <MenuItem Header="{l:L menu.exit}" Click="Exit_Click" InputGestureText="Alt+F4"/>
+      </MenuItem>
+      <MenuItem Header="{l:L menu.vm}" x:Name="VmMenu">
+        <MenuItem Header="{l:L cmd.start}" Click="Start_Click" x:Name="MiStart"/>
+        <MenuItem Header="{l:L menu.shutdown}" Click="Shutdown_Click" x:Name="MiShutdown"/>
+        <MenuItem Header="{l:L menu.turnOff}" Click="TurnOff_Click" x:Name="MiTurnOff"/>
+        <MenuItem Header="{l:L menu.save}" Click="Save_Click" x:Name="MiSave"/>
+        <MenuItem Header="{l:L menu.pause}" Click="Pause_Click" x:Name="MiPause"/>
+        <MenuItem Header="{l:L menu.reset}" Click="Reset_Click" x:Name="MiReset"/>
+        <MenuItem Header="{l:L menu.discard}" Click="DiscardSaved_Click" x:Name="MiDiscard"/>
+        <Separator/>
+        <MenuItem Header="{l:L menu.console}" Click="Console_Click" x:Name="MiConsole" InputGestureText="Ctrl+O"/>
+        <MenuItem Header="{l:L menu.snap}" Click="SnapCreate_Click" x:Name="MiSnap"/>
+        <Separator/>
+        <MenuItem Header="{l:L menu.resetDvd}" Click="ResetBootDvd_Click" x:Name="MiResetBootDvd"
+                  ToolTip="{l:L menu.resetDvd.tip}"/>
+        <MenuItem Header="{l:L menu.bootDvd}" Click="BootDvd_Click" x:Name="MiBootDvd"/>
+        <MenuItem Header="{l:L menu.bootDisk}" Click="BootDisk_Click" x:Name="MiBootDisk"/>
+        <Separator/>
+        <MenuItem Header="{l:L menu.netStatic}" Click="NetStatic_Click" x:Name="MiNetStatic"
+                  ToolTip="{l:L menu.netStatic.tip}"/>
+        <MenuItem Header="{l:L menu.netDhcp}" Click="NetDhcp_Click" x:Name="MiNetDhcp"/>
+        <Separator/>
+        <MenuItem Header="{l:L menu.export}" Click="Export_Click" x:Name="MiExport"/>
+        <MenuItem Header="{l:L menu.delete}" Click="Delete_Click" x:Name="MiDelete"/>
+      </MenuItem>
+      <MenuItem Header="{l:L menu.help}">
+        <MenuItem Header="{l:L menu.envCheck}" Click="EnvCheck_Click"/>
+        <MenuItem Header="{l:L menu.getIso}" Click="DownloadIso_Click"/>
+        <MenuItem Header="{l:L menu.guide}" Click="Guide_Click"/>
+        <Separator/>
+        <MenuItem Header="{l:L menu.openLogs}" Click="OpenLogs_Click"/>
+        <MenuItem Header="{l:L menu.copyDiag}" Click="CopyDiag_Click"/>
+        <Separator/>
+        <MenuItem Header="{l:L menu.about}" Click="About_Click"/>
+      </MenuItem>
+    </Menu>
+
+    <ToolBarTray DockPanel.Dock="Top" IsLocked="True">
+      <ToolBar>
+        <Button Click="NewVm_Click" ToolTip="{l:L tb.newVm.tip}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE710;"/><TextBlock Text="{l:L tb.new}"/></StackPanel>
+        </Button>
+        <Separator/>
+        <Button x:Name="BtnStart" Click="Start_Click" ToolTip="{l:L tb.start.tip}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE768;" Foreground="#22A04B"/><TextBlock Text="{l:L cmd.start}"/></StackPanel>
+        </Button>
+        <Button x:Name="BtnShutdown" Click="Shutdown_Click" ToolTip="{l:L tb.shutdown.tip}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE7E8;"/><TextBlock Text="{l:L tb.shutdown}"/></StackPanel>
+        </Button>
+        <Button x:Name="BtnTurnOff" Click="TurnOff_Click" ToolTip="{l:L tb.turnOff.tip}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE71A;" Foreground="#C53030"/><TextBlock Text="{l:L tb.turnOff}"/></StackPanel>
+        </Button>
+        <Button x:Name="BtnSave" Click="Save_Click" ToolTip="{l:L tb.save.tip}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE769;" Foreground="#D9920B"/><TextBlock Text="{l:L tb.save}"/></StackPanel>
+        </Button>
+        <Button x:Name="BtnReset" Click="Reset_Click" ToolTip="{l:L tb.reset.tip}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;"/><TextBlock Text="{l:L tb.reset}"/></StackPanel>
+        </Button>
+        <Separator/>
+        <Button x:Name="BtnResetDvd" Click="ResetBootDvd_Click" ToolTip="{l:L tb.resetDvd.tip}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE958;"/><TextBlock Text="{l:L tb.resetDvd}"/></StackPanel>
+        </Button>
+        <Separator/>
+        <Button x:Name="BtnSnap" Click="SnapCreate_Click" ToolTip="{l:L cmd.snap}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE722;"/><TextBlock Text="{l:L tb.snap}"/></StackPanel>
+        </Button>
+        <Button x:Name="BtnConsole" Click="Console_Click" ToolTip="{l:L tb.console.tip}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE7F4;"/><TextBlock Text="{l:L tb.console}"/></StackPanel>
+        </Button>
+        <Separator/>
+        <Button Click="Refresh_Click" ToolTip="{l:L tb.refresh.tip}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE895;"/><TextBlock Text="{l:L tb.refresh}"/></StackPanel>
+        </Button>
+      </ToolBar>
+      <ToolBar Band="1">
+        <StackPanel Orientation="Horizontal">
+        <CheckBox x:Name="ChkAutoConsole" IsChecked="True" VerticalAlignment="Center" Margin="4,0"
+                  Content="{l:L tb.autoConsole}" ToolTip="{l:L tb.autoConsole.tip}"/>
+        <CheckBox x:Name="ChkAutoDvd" IsChecked="True" VerticalAlignment="Center" Margin="4,0"
+                  Content="{l:L tb.autoDvd}"
+                  ToolTip="{l:L tb.autoDvd.tip}"/>
+              </StackPanel>
+      </ToolBar>
+    </ToolBarTray>
+
+    <StatusBar DockPanel.Dock="Bottom" Background="{DynamicResource StatusBarBrush}">
+      <StatusBarItem>
+        <TextBlock x:Name="StatusText" Text="{l:L status.ready}"/>
+      </StatusBarItem>
+      <StatusBarItem>
+        <ProgressBar x:Name="BusyBar" Width="120" Height="12" IsIndeterminate="True" Visibility="Collapsed"/>
+      </StatusBarItem>
+      <StatusBarItem DockPanel.Dock="Right">
+        <TextBlock x:Name="HostText" Foreground="{DynamicResource MutedBrush}"/>
+      </StatusBarItem>
+      <StatusBarItem HorizontalContentAlignment="Right">
+        <TextBlock x:Name="CountText" Foreground="{DynamicResource MutedBrush}" Margin="0,0,16,0"/>
+      </StatusBarItem>
+    </StatusBar>
+
+    <Border x:Name="HostBanner" DockPanel.Dock="Top" Background="{DynamicResource BannerBrush}" BorderBrush="{DynamicResource BannerBorderBrush}" TextElement.Foreground="{DynamicResource BannerTextBrush}" BorderThickness="0,0,0,1" Visibility="Collapsed">
+      <DockPanel Margin="10,6">
+        <Button DockPanel.Dock="Right" Content="{l:L banner.retry}" Click="Refresh_Click" Padding="10,2" VerticalAlignment="Center"/>
+        <Button DockPanel.Dock="Right" x:Name="BtnRunAsAdmin" Content="{l:L banner.runAsAdmin}" Click="RunAsAdmin_Click"
+                Padding="10,2" Margin="0,0,6,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+        <Button DockPanel.Dock="Right" x:Name="BtnJoinGroup" Content="{l:L banner.joinGroup}" Click="JoinGroup_Click"
+                Padding="10,2" Margin="0,0,6,0" VerticalAlignment="Center" Visibility="Collapsed"
+                ToolTip="{l:L banner.joinGroup.tip}"/>
+        <TextBlock x:Name="HostBannerText" TextWrapping="Wrap" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Border>
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition x:Name="LibCol" Width="280" MinWidth="200"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Library -->
+      <DockPanel Grid.Column="0" Background="{DynamicResource PanelBrush}">
+        <TextBlock DockPanel.Dock="Top" Text="{l:L lib.title}" FontWeight="SemiBold" Margin="12,10,12,6"/>
+        <Grid DockPanel.Dock="Top" Margin="10,0,10,6">
+          <TextBox x:Name="SearchBox" TextChanged="Search_TextChanged" Margin="0" Padding="6,4,24,4" ToolTip="{l:L lib.search.tip}"/>
+          <TextBlock x:Name="SearchHint" Text="{l:L lib.search}" IsHitTestVisible="False" Foreground="{DynamicResource MutedBrush}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+          <Button x:Name="SearchClear" Content="&#xE711;" FontFamily="{StaticResource IconFont}" FontSize="10" Width="20" Height="20" HorizontalAlignment="Right" Margin="0,0,4,0"
+                  Background="Transparent" BorderThickness="0" Visibility="Collapsed" Click="SearchClear_Click"/>
+        </Grid>
+        <TextBlock x:Name="NoMatchText" DockPanel.Dock="Bottom" Text="{l:L lib.noMatch}" Foreground="{DynamicResource MutedBrush}" Margin="12,8" Visibility="Collapsed" TextWrapping="Wrap"/>
+        <ListBox x:Name="VmList" BorderThickness="0" Background="Transparent"
+                 SelectionChanged="VmList_SelectionChanged" MouseDoubleClick="VmList_DoubleClick"
+                 HorizontalContentAlignment="Stretch">
+          <ListBox.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="{l:L cmd.start}" Click="Start_Click"/>
+              <MenuItem Header="{l:L menu.shutdown}" Click="Shutdown_Click"/>
+              <MenuItem Header="{l:L menu.console}" Click="Console_Click"/>
+              <MenuItem Header="{l:L menu.snap}" Click="SnapCreate_Click"/>
+              <MenuItem Header="{l:L menu.export}" Click="Export_Click"/>
+              <Separator/>
+              <MenuItem Header="{l:L menu.delete}" Click="Delete_Click"/>
+            </ContextMenu>
+          </ListBox.ContextMenu>
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid Margin="6,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE7F8;" FontSize="22" Margin="0,0,10,0" Foreground="{DynamicResource IconBrush}"/>
+                <Ellipse Width="9" Height="9" Fill="{Binding StateBrush}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,2" Stroke="{DynamicResource PanelBrush}" StrokeThickness="1"/>
+                <StackPanel Grid.Column="1">
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Text="{Binding SubText}" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+
+      <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="{DynamicResource SplitterBrush}"/>
+
+      <!-- Detail area -->
+      <Grid Grid.Column="2">
+        <StackPanel x:Name="EmptyPanel" VerticalAlignment="Center" HorizontalAlignment="Center">
+          <TextBlock Style="{StaticResource Icon}" Text="&#xE7F8;" FontSize="64" HorizontalAlignment="Center" Margin="0" Foreground="{DynamicResource EmptyIconBrush}"/>
+          <TextBlock Text="{l:L empty.hint}" Margin="0,12" Foreground="{DynamicResource MutedBrush}"/>
+          <Button Content="{l:L empty.newVm}" HorizontalAlignment="Center" Padding="16,6" Click="NewVm_Click"/>
+        </StackPanel>
+
+        <TabControl x:Name="Tabs" Visibility="Collapsed" Margin="8" BorderThickness="0,1,0,0">
+          <!-- Summary -->
+          <TabItem Header="{l:L tab.summary}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel Margin="16,8" Grid.IsSharedSizeScope="True">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock x:Name="DetailName" FontSize="22" FontWeight="SemiBold"/>
+                  <Border x:Name="DetailStateBadge" CornerRadius="10" Padding="10,2" Margin="12,4,0,0" VerticalAlignment="Center" Background="{DynamicResource BadgeOffBrush}">
+                    <TextBlock x:Name="DetailState" FontSize="12"/>
+                  </Border>
+                </StackPanel>
+                <WrapPanel Margin="0,12,0,4">
+                  <Button Click="Start_Click" x:Name="BigStart" Padding="14,6" Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE768;" Foreground="#22A04B"/><TextBlock Text="{l:L sum.startVm}"/></StackPanel>
+                  </Button>
+                  <Button Click="Console_Click" Padding="14,6" Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE7F4;"/><TextBlock Text="{l:L menu.console}"/></StackPanel>
+                  </Button>
+                  <Button Click="GoSettings_Click" Padding="14,6">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE713;"/><TextBlock Text="{l:L sum.edit}"/></StackPanel>
+                  </Button>
+                </WrapPanel>
+                <TextBlock Text="{l:L sum.hardware}" Style="{StaticResource SectionHeader}"/>
+                <ItemsControl x:Name="SummaryItems">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Grid Margin="0,3">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto" SharedSizeGroup="K"/>
+                          <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Key}" Foreground="{DynamicResource MutedBrush}" Margin="0,0,24,0"/>
+                        <TextBox Grid.Column="1" Text="{Binding Value, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="0" Margin="0" TextWrapping="Wrap"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+
+          <!-- Snapshots -->
+          <TabItem Header="{l:L tab.snapshots}" x:Name="SnapTab">
+            <DockPanel Margin="8">
+              <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <Button Click="SnapCreate_Click" Padding="10,4" Margin="0,0,6,0">
+                  <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE722;"/><TextBlock Text="{l:L cmd.snap}"/></StackPanel>
+                </Button>
+                <Button Click="SnapRestore_Click" x:Name="BtnSnapRestore" Padding="10,4" Margin="0,0,6,0">
+                  <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE7A7;"/><TextBlock Text="{l:L snap.restore}"/></StackPanel>
+                </Button>
+                <Button Click="SnapRename_Click" x:Name="BtnSnapRename" Padding="10,4" Margin="0,0,6,0">
+                  <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8AC;"/><TextBlock Text="{l:L snap.rename}"/></StackPanel>
+                </Button>
+                <Button Click="SnapDelete_Click" x:Name="BtnSnapDelete" Padding="10,4" Margin="0,0,6,0">
+                  <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;"/><TextBlock Text="{l:L snap.delete}"/></StackPanel>
+                </Button>
+                <Button Click="SnapDeleteTree_Click" x:Name="BtnSnapDeleteTree" Padding="10,4">
+                  <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;"/><TextBlock Text="{l:L snap.deleteTree}"/></StackPanel>
+                </Button>
+              </WrapPanel>
+              <TextBlock DockPanel.Dock="Bottom" Margin="0,8,0,0" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"
+                         Text="{l:L snap.note}"/>
+              <ListView x:Name="SnapList" Style="{StaticResource GridListView}" SelectionChanged="SnapList_SelectionChanged" MouseDoubleClick="SnapRestore_Click">
+                <ListView.View>
+                  <GridView>
+                    <GridViewColumn Header="{l:L snap.col.name}" Width="360">
+                      <GridViewColumn.CellTemplate>
+                        <DataTemplate>
+                          <TextBlock Text="{Binding Display}">
+                            <TextBlock.Style>
+                              <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                  <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                                  </DataTrigger>
+                                </Style.Triggers>
+                              </Style>
+                            </TextBlock.Style>
+                          </TextBlock>
+                        </DataTemplate>
+                      </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{l:L snap.col.created}" Width="170" DisplayMemberBinding="{Binding Created}"/>
+                    <GridViewColumn Header="{l:L snap.col.type}" Width="110" DisplayMemberBinding="{Binding Type}"/>
+                  </GridView>
+                </ListView.View>
+              </ListView>
+            </DockPanel>
+          </TabItem>
+
+          <!-- Settings -->
+          <TabItem Header="{l:L tab.settings}" x:Name="SettingsTab">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <Grid Margin="16,8" MaxWidth="720" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Style="{StaticResource FormLabel}" Text="{l:L set.name}"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="SetName"/>
+
+                <TextBlock Grid.Row="1" Style="{StaticResource FormLabel}" Text="{l:L set.cpu}"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="SetCpu" Width="100" HorizontalAlignment="Left"/>
+                <TextBlock Grid.Row="1" Grid.Column="2" x:Name="SetCpuHint" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+
+                <TextBlock Grid.Row="2" Style="{StaticResource FormLabel}" Text="{l:L set.mem}"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="SetMem" Width="100" HorizontalAlignment="Left"/>
+                <TextBlock Grid.Row="2" Grid.Column="2" x:Name="SetMemHint" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+
+                <CheckBox Grid.Row="3" Grid.Column="1" x:Name="SetDyn" Content="{l:L set.dyn}" Margin="0,6"/>
+
+                <TextBlock Grid.Row="4" Style="{StaticResource FormLabel}" Text="{l:L set.iso}"/>
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="SetIso"/>
+                <StackPanel Grid.Row="4" Grid.Column="2" Orientation="Horizontal" Margin="8,0,0,0">
+                  <Button Content="{l:L common.browse}" Click="SetIsoBrowse_Click" Padding="8,2"/>
+                  <Button Content="{l:L set.eject}" Click="SetIsoEject_Click" Padding="8,2" Margin="4,0,0,0"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="5" Style="{StaticResource FormLabel}" Text="{l:L set.notes}" VerticalAlignment="Top"/>
+                <TextBox Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" x:Name="SetNotes" AcceptsReturn="True" TextWrapping="Wrap" Height="80" VerticalContentAlignment="Top"/>
+
+                <TextBlock Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,8"
+                           Text="{l:L set.note}"/>
+
+                <StackPanel Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,8">
+                  <Button Content="{l:L common.apply}" Click="SettingsApply_Click" Style="{DynamicResource DialogButton}" Margin="0"/>
+                  <Button Content="{l:L set.revert}" Click="SettingsRevert_Click" Style="{DynamicResource DialogButton}"/>
+                </StackPanel>
+              </Grid>
+            </ScrollViewer>
+          </TabItem>
+        </TabControl>
+      </Grid>
+    </Grid>
+  </DockPanel>
+</Window>

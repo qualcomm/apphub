@@ -1,0 +1,35 @@
+<!--
+  Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
+  SPDX-License-Identifier: BSD-3-Clause
+-->
+<Window x:Class="QCOM_WinVM.App.SwitchesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:QCOM_WinVM.App"
+        Title="{l:L sw.title}" Width="720" Height="420" MinWidth="560" MinHeight="300"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13">
+  <DockPanel Margin="16,12">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+      <Button Content="{l:L common.close}" IsCancel="True" IsDefault="True" Style="{DynamicResource DialogButton}"/>
+    </StackPanel>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Content="{l:L sw.new}" Click="New_Click" Padding="10,4" Margin="0,0,6,0"/>
+      <Button x:Name="BtnRename" Content="{l:L snap.rename}" Click="Rename_Click" Padding="10,4" Margin="0,0,6,0"/>
+      <Button x:Name="BtnDelete" Content="{l:L snap.delete}" Click="Delete_Click" Padding="10,4" Margin="0,0,6,0"/>
+      <Button Content="{l:L tb.refresh}" Click="Refresh_Click" Padding="10,4"/>
+    </WrapPanel>
+    <TextBlock DockPanel.Dock="Bottom" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Text="{l:L sw.note}"/>
+    <TextBlock x:Name="StatusLine" DockPanel.Dock="Bottom" Margin="0,8,0,0" Foreground="{DynamicResource MutedBrush}"/>
+    <ListView x:Name="List" Style="{StaticResource GridListView}" SelectionChanged="List_SelectionChanged">
+      <ListView.View>
+        <GridView>
+          <GridViewColumn Header="{l:L sw.col.name}" Width="200" DisplayMemberBinding="{Binding Name}"/>
+          <GridViewColumn Header="{l:L snap.col.type}" Width="110" DisplayMemberBinding="{Binding TypeText}"/>
+          <GridViewColumn Header="{l:L sw.col.adapter}" Width="250" DisplayMemberBinding="{Binding Adapter}"/>
+          <GridViewColumn Header="{l:L sw.col.vms}" Width="80" DisplayMemberBinding="{Binding VmCount}"/>
+        </GridView>
+      </ListView.View>
+    </ListView>
+  </DockPanel>
+</Window>
